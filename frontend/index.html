@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube to MP3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card" aria-labelledby="page-title">
+      <h1 id="page-title">YouTube to MP3</h1>
+      <p class="description">Convert authorized YouTube audio to MP3.</p>
+
+      <form id="convert-form" novalidate>
+        <input
+          id="url-input"
+          type="url"
+          name="url"
+          placeholder="Paste YouTube video URL here..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="YouTube video URL"
+          required
+        />
+        <button id="convert-btn" type="submit">Convert to MP3</button>
+      </form>
+
+      <div id="loading" class="loading" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Processing audio...</span>
+      </div>
+
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+
+      <div id="result" class="result" aria-live="polite" hidden>
+        <p id="video-title" class="video-title"></p>
+
+        <div class="trimmer">
+          <div class="timeline-header">
+            <span id="selected-duration" class="duration-badge">Selected: 0.0s (max 60s)</span>
+            <span id="total-duration" class="total-duration"></span>
+          </div>
+
+          <div
+            id="waveform-wrap"
+            class="waveform-wrap"
+            aria-label="Audio waveform timeline"
+          >
+            <canvas id="waveform-canvas"></canvas>
+            <div
+              id="handle-start"
+              class="trim-handle handle-start"
+              role="slider"
+              tabindex="0"
+              aria-label="Ringtone start time"
+            >
+              <span class="handle-grip"></span>
+            </div>
+            <div
+              id="handle-end"
+              class="trim-handle handle-end"
+              role="slider"
+              tabindex="0"
+              aria-label="Ringtone end time"
+            >
+              <span class="handle-grip"></span>
+            </div>
+          </div>
+
+          <div class="time-controls">
+            <div class="time-field">
+              <label for="start-input">Start (sec)</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="start-dec" aria-label="Decrease start time">-</button>
+                <input id="start-input" type="number" step="0.5" min="0" inputmode="decimal" />
+                <button type="button" class="step-btn" id="start-inc" aria-label="Increase start time">+</button>
+              </div>
+              <span id="start-formatted" class="time-label">0:00.0</span>
+            </div>
+
+            <div class="time-field">
+              <label for="end-input">End (sec)</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="end-dec" aria-label="Decrease end time">-</button>
+                <input id="end-input" type="number" step="0.5" min="0" inputmode="decimal" />
+                <button type="button" class="step-btn" id="end-inc" aria-label="Increase end time">+</button>
+              </div>
+              <span id="end-formatted" class="time-label">0:00.0</span>
+            </div>
+          </div>
+
+          <div class="preview-controls">
+            <button id="preview-selection-btn" type="button" class="secondary-btn">
+              Preview Selection
+            </button>
+            <button id="play-full-btn" type="button" class="secondary-btn secondary-outline">
+              Play Full Audio
+            </button>
+          </div>
+
+          <audio id="audio-player" preload="auto" crossorigin="anonymous"></audio>
+        </div>
+
+        <a id="download-link" class="download-btn" href="#">Download Ringtone (MP3)</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
